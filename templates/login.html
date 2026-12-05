@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="logo">HMS</div>
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to manage your hotel</p>
+  <form method="POST">
+    <label>Username</label>
+    <input name="username" required autocomplete="username" placeholder="Enter username">
+    <label>Password</label>
+    <input type="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+    <button class="button full" type="submit">Sign in</button>
+  </form>
+  <p class="hint">Demo: admin / Admin123!</p>
+</section>
+{% endblock %}

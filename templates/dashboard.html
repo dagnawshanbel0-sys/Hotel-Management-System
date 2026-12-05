@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">Welcome, {{ session.get('username') }}. Here is your hotel summary.</p></div></div>
+<div class="stats">
+  <div class="stat"><span>Total rooms</span><strong>{{ stats.rooms }}</strong></div>
+  <div class="stat"><span>Customers</span><strong>{{ stats.customers }}</strong></div>
+  <div class="stat"><span>Bookings</span><strong>{{ stats.bookings }}</strong></div>
+  <div class="stat"><span>Payments received</span><strong>{{ "%.2f"|format(stats.revenue) }}</strong></div>
+</div>
+<section class="panel">
+  <div class="panel-heading"><h2>Recent bookings</h2><a href="{{ url_for('bookings') }}">View all</a></div>
+  {% if recent %}
+  <div class="table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody>
+  {% for b in recent %}<tr><td>#{{ b.id }}</td><td>{{ b.customer }}</td><td>{{ b.room_number }}</td><td>{{ b.checkin }}</td><td>{{ b.checkout }}</td><td><span class="status">{{ b.status }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No bookings yet. Register a customer and create your first booking.</p>{% endif %}
+</section>
+{% endblock %}

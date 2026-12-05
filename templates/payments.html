@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">FINANCE</p><h1>Payment management</h1><p class="muted">Record guest payments and track balances.</p></div></div>
+<section class="panel"><h2>Record payment</h2>
+{% if bookings %}
+<form method="POST" class="form-grid">
+<div><label>Booking</label><select name="booking_id" required>{% for b in bookings %}<option value="{{ b.id }}">#{{ b.id }} · {{ b.name }} · Room {{ b.room_number }} · Balance {{ "%.2f"|format(b.balance) }}</option>{% endfor %}</select></div>
+<div><label>Amount</label><input type="number" name="amount" min="0.01" step="0.01" required></div>
+<div><label>Payment method</label><select name="method"><option>Cash</option><option>Bank Transfer</option><option>Card</option><option>Mobile Money</option></select></div>
+<div class="form-action"><button class="button">Save payment</button></div>
+</form>
+{% else %}<p class="empty">Create a booking before recording a payment.</p>{% endif %}
+</section>
+<section class="panel"><h2>Payment history</h2>
+{% if payments %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Booking</th><th>Customer</th><th>Room</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody>
+{% for p in payments %}<tr><td>{{ p.id }}</td><td>#{{ p.booking_id }}</td><td>{{ p.customer }}</td><td>{{ p.room_number }}</td><td>{{ "%.2f"|format(p.amount) }}</td><td>{{ p.method }}</td><td>{{ p.paid_on }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No payments recorded yet.</p>{% endif %}
+</section>
+{% endblock %}

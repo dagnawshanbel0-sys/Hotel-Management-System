@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ANALYTICS</p><h1>Reports</h1><p class="muted">Booking, payment and outstanding balance summary.</p></div><button class="button" onclick="window.print()">Print report</button></div>
+<div class="stats"><div class="stat"><span>Total payments received</span><strong>{{ "%.2f"|format(revenue) }}</strong></div><div class="stat"><span>Outstanding balance</span><strong>{{ "%.2f"|format(outstanding) }}</strong></div></div>
+<section class="panel"><h2>Booking report</h2>
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Room</th><th>Stay</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>#{{ r.id }}</td><td>{{ r.customer }}</td><td>{{ r.room_number }}</td><td>{{ r.checkin }} → {{ r.checkout }}</td><td>{{ "%.2f"|format(r.total) }}</td><td>{{ "%.2f"|format(r.paid) }}</td><td>{{ r.status }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No report data yet.</p>{% endif %}
+</section>
+{% endblock %}

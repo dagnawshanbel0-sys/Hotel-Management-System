@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">GUESTS</p><h1>Customer management</h1><p class="muted">Register and manage hotel guests.</p></div></div>
+<section class="panel"><h2>Register customer</h2>
+<form method="POST" class="form-grid">
+<div><label>Full name</label><input name="name" required placeholder="Customer name"></div>
+<div><label>Phone</label><input name="phone" required placeholder="Phone number"></div>
+<div><label>Email</label><input type="email" name="email" placeholder="name@example.com"></div>
+<div class="form-action"><button class="button">Save customer</button></div>
+</form></section>
+<section class="panel"><h2>Customer list</h2>
+{% if customers %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th></tr></thead><tbody>
+{% for c in customers %}<tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.phone }}</td><td>{{ c.email or "—" }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No customers registered yet.</p>{% endif %}
+</section>
+{% endblock %}
